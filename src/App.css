@@ -1,38 +1,125 @@
-.App {
-  text-align: center;
+/* Reset & Body */
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Georgia', serif;
+  background: #f2e8d5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* Container */
+.radio-player-container {
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 25px;
+  background: linear-gradient(145deg, #5a3e1b, #704d26);
+  padding: 50px 40px;
+  border-radius: 20px;
+  width: 500px;
+  box-shadow: 5px 5px 25px rgba(0,0,0,0.5);
+  border: 4px solid #3b2a17;
+}
+
+/* CD / Speaker Container */
+.cd-container {
+  width: 220px;
+  height: 220px;
+  border: 8px solid #3b2a17;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  align-items: center;
+  background: #d9c9b5;
 }
 
-.App-link {
-  color: #61dafb;
+.cd {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  transition: transform 0.5s linear;
+  border: 4px solid #704d26;
+  background-size: cover;
+  background-position: center;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.rotating {
+  animation: spin 6s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Song Info */
+.song-info h2 {
+  margin: 0;
+  font-size: 22px;
+  color: #fce4c6;
+  text-align: center;
+}
+
+.song-info p {
+  margin: 5px 0 0 0;
+  color: #e2c7a1;
+  text-align: center;
+}
+
+.song-info h3 {
+  font-size: 18px;
+  color: #d9c9b5;
+  margin-top: 10px;
+  text-align: center;
+}
+
+/* Progress Bar */
+.progress-bar {
+  width: 100%;
+  height: 12px;
+  background-color: #a67c52;
+  border-radius: 6px;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: inset 0 0 5px #704d26;
+}
+
+.progress {
+  height: 100%;
+  width: 0%;
+  background-color: #fce4c6;
+  border-radius: 6px;
+  transition: width 0.2s linear;
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  gap: 25px;
+}
+
+.controls button {
+  background-color: #e2c7a1;
+  border: 3px solid #704d26;
+  border-radius: 50%;
+  width: 70px;
+  height: 70px;
+  font-size: 28px;
+  color: #3b2a17;
+  cursor: pointer;
+  box-shadow: 3px 3px 10px rgba(0,0,0,0.4);
+  transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.controls button:hover {
+  transform: scale(1.2);
+  box-shadow: 5px 5px 15px rgba(0,0,0,0.6);
+  background-color: #fce4c6;
 }
