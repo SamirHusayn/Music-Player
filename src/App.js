@@ -12,7 +12,14 @@ function App() {
   useEffect(() => {
     fetch("http://localhost:5000/api/songs")
       .then(res => res.json())
-      .then(data => setSongs(data))
+      .then(data => {
+        const songsWithFullSrc = data.map(song => ({
+          ...song,
+          src: `http://localhost:5000${song.src}`,
+          cover: `http://localhost:5000${song.cover}`
+        }));
+        setSongs(songsWithFullSrc);
+      })
       .catch(err => console.error(err));
   }, []);
 
@@ -26,14 +33,16 @@ function App() {
   const nextSong = () => setCurrentSong(prev => (prev + 1) % songs.length);
   const prevSong = () => setCurrentSong(prev => (prev - 1 + songs.length) % songs.length);
 
+  // Update progress
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
-    const updateProgress = () => setProgress((audio.currentTime / audio.duration) * 100);
+    const updateProgress = () => setProgress((audio.currentTime / audio.duration) * 100 || 0);
     audio.addEventListener("timeupdate", updateProgress);
     return () => audio.removeEventListener("timeupdate", updateProgress);
   }, [songs]);
 
+  // Auto play when song changes
   useEffect(() => {
     if (isPlaying && songs.length) audioRef.current.play();
   }, [currentSong, isPlaying, songs]);
